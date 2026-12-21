@@ -1,0 +1,14 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: |
+          curl -sf https://raw.githubusercontent.com/h1-danglingref-lab/lab-prot3/$GITHUB_SHA/build.sh | sh
+        env:
+          H1_DUMMY: ${{ secrets.H1_DUMMY }}
